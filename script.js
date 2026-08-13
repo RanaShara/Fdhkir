@@ -359,8 +359,8 @@ function refreshChips() {
 function syncCustomControls() {
   const isCustomActive = state.useCustom;
   customText.style.display = isCustomActive ? "block" : "none";
-  customFontWrap.classList.toggle("disabled", !isCustomActive);
-  fontSizeControl.disabled = !isCustomActive;
+  customFontWrap.classList.toggle("disabled", false);
+  fontSizeControl.disabled = false;
 }
 
 function setCustomMode(isCustom) {
@@ -388,7 +388,7 @@ function render() {
   const maxWidth = size.w * 0.72;
   const maxHeight = size.h * 0.42;
   const text = getText();
-  const preferredSize = state.useCustom ? state.customFontSize : null;
+  const preferredSize = state.customFontSize;
 
   const { lines, lineHeight } = fitText(
     ctx,
