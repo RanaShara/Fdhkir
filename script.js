@@ -124,6 +124,48 @@ const BACKGROUNDS = [
     },
   },
   {
+    id: "coffee_brown",
+    name: "بني قهوة هادئ",
+    swatch: "linear-gradient(145deg,#705848,#3F3026)",
+    accent: "#D8C3A5",
+    text: "#FAF8F3",
+    draw: (ctx, w, h) => {
+      const gradient = ctx.createLinearGradient(0, 0, w, h);
+      gradient.addColorStop(0, "#705848");
+      gradient.addColorStop(1, "#3F3026");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+    },
+  },
+  {
+    id: "olive_deep",
+    name: "أخضر زيتوني عميق",
+    swatch: "linear-gradient(145deg,#6F7F5C,#3F4D35)",
+    accent: "#D8C28D",
+    text: "#FAF8F3",
+    draw: (ctx, w, h) => {
+      const gradient = ctx.createLinearGradient(0, 0, w, h);
+      gradient.addColorStop(0, "#6F7F5C");
+      gradient.addColorStop(1, "#3F4D35");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+    },
+  },
+  {
+    id: "pine_green",
+    name: "أخضر صنوبر",
+    swatch: "linear-gradient(145deg,#27463D,#102B25)",
+    accent: "#B79A6B",
+    text: "#FAF8F3",
+    draw: (ctx, w, h) => {
+      const gradient = ctx.createLinearGradient(0, 0, w, h);
+      gradient.addColorStop(0, "#27463D");
+      gradient.addColorStop(1, "#102B25");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, w, h);
+    },
+  },
+  {
     id: "cream_dot",
     name: "كريمي فاتح",
     swatch: "linear-gradient(160deg,#FBF6EC,#EEE2C8)",
@@ -166,34 +208,6 @@ const BACKGROUNDS = [
       glow.addColorStop(0, "rgba(255,255,255,0.2)");
       glow.addColorStop(1, "rgba(0,0,0,0.08)");
       ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-    },
-  },
-  {
-    id: "sunny_yellow",
-    name: "أصفر مشرق",
-    swatch: "linear-gradient(160deg,#FCD91A,#F5E9A8)",
-    accent: "#3A2E00",
-    text: "#3A2E00",
-    draw: (ctx, w, h) => {
-      const gradient = ctx.createLinearGradient(0, 0, 0, h);
-      gradient.addColorStop(0, "#FCD91A");
-      gradient.addColorStop(1, "#F5E9A8");
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, w, h);
-    },
-  },
-  {
-    id: "teal_pop",
-    name: "تركواز نابض",
-    swatch: "linear-gradient(160deg,#24CBC7,#0E8A87)",
-    accent: "#FFFFFF",
-    text: "#04302E",
-    draw: (ctx, w, h) => {
-      const gradient = ctx.createLinearGradient(0, 0, 0, h);
-      gradient.addColorStop(0, "#3DDAD6");
-      gradient.addColorStop(1, "#0E8A87");
-      ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, w, h);
     },
   },
