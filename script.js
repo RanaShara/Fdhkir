@@ -487,12 +487,74 @@ function attachEvents() {
     render();
   });
 
-  document.getElementById("downloadBtn").onclick = () => {
-    const link = document.createElement("a");
-    link.download = "ذكر.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  };
+  document.getElementById("downloadBtn").onclick = saveImage;
+}
+
+function isMobileDevice() {
+  return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function canvasToBlob() {
+  return new Promise((resolve, reject) => {
+    if (canvas.toBlob) {
+      canvas.toBlob((blob) => {
+        if (blob) {
+          resolve(blob);
+        } else {
+          reject(new Error("تعذر إنشاء ملف الصورة"));
+        }
+      }, "image/png");
+      return;
+    }
+
+    try {
+      const dataUrl = canvas.toDataURL("image/png");
+      fetch(dataUrl).then((response) => response.blob()).then(resolve).catch(reject);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.download = filename;
+  link.href = url;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function saveImage() {
+  const filename = "ذكر.png";
+
+  try {
+    const blob = await canvasToBlob();
+    const file = new File([blob], filename, { type: "image/png" });
+    const supportsFileShare = typeof navigator.share === "function"
+      && typeof navigator.canShare === "function"
+      && navigator.canShare({ files: [file] });
+
+    if (isMobileDevice() && supportsFileShare) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: "فذكر",
+          text: "صورة ذكر من فذكر",
+        });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError") {
+          return;
+        }
+      }
+    }
+
+    downloadBlob(blob, filename);
+  } catch (error) {
+    window.alert("تعذر حفظ الصورة. يرجى المحاولة مرة أخرى أو استخدام متصفح مختلف.");
+  }
 }
 
 buildDhikrButtons();
